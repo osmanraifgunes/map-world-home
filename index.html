@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn The Map: Geography Quiz</title>
+<meta name="description" content="Name countries and regions on 150+ maps. Play solo or in real-time multiplayer. Free on iOS and Android.">
+<meta name="apple-itunes-app" content="app-id=6711353127">
+<link rel="canonical" href="https://osmanraifgunes.github.io/map-world-home/">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Learn The Map: Geography Quiz">
+<meta property="og:description" content="Name countries and regions on 150+ maps. Free on iOS and Android.">
+<meta property="og:url" content="https://osmanraifgunes.github.io/map-world-home/">
+<meta property="og:image" content="https://osmanraifgunes.github.io/map-world-home/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --bg:#EEF0FF; --card:#fff; --fg:#1E1B4B; --soft:#4B4880; --indigo:#6366F1; --amber:#F59E0B; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--fg); line-height:1.55;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+  .wrap { max-width:1080px; margin:0 auto; padding-left:20px; padding-right:20px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding-top:20px; padding-bottom:20px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; }
+  .brand img { width:40px; height:auto; }
+  .lang { border:2px solid var(--indigo); background:transparent; color:var(--indigo); border-radius:999px;
+    padding:6px 14px; font:inherit; font-weight:700; cursor:pointer; }
+  .hero { display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center; padding-top:32px; padding-bottom:64px; }
+  h1 { font-size:clamp(34px,5.5vw,60px); line-height:1.08; letter-spacing:-.02em; }
+  .lead { margin-top:20px; font-size:19px; color:var(--soft); max-width:34em; }
+  .stores { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+  .store { display:flex; align-items:center; gap:12px; background:#111; color:#fff; text-decoration:none;
+    border-radius:14px; padding:11px 20px; min-width:200px; }
+  .store:hover { background:var(--fg); }
+  .store svg { width:26px; height:26px; fill:currentColor; flex:none; }
+  .store small { display:block; font-size:12px; opacity:.8; }
+  .store strong { display:block; font-size:18px; line-height:1.2; }
+  .video { display:inline-block; margin-top:18px; color:var(--indigo); font-weight:700; text-decoration:none; }
+  .video:hover { text-decoration:underline; }
+  .note {margin-top:14px; font-size:14px; color:var(--soft); }
+  .phone { background:#1B1B1D; border-radius:38px; padding:9px; box-shadow:0 24px 60px rgba(30,27,75,.25); }
+  .phone img { display:block; width:100%; height:auto; border-radius:30px; }
+  .hero .phone { max-width:300px; width:100%; justify-self:center; }
+  section { padding:48px 0; }
+  h2 { font-size:clamp(26px,3.5vw,36px); text-align:center; letter-spacing:-.01em; }
+  .player { display:block; position:relative; }
+  .play { position:absolute; top:50%; left:50%; width:76px; height:76px; margin:-38px 0 0 -38px; border-radius:50%;
+    background:rgba(30,27,75,.82); box-shadow:0 8px 24px rgba(0,0,0,.3); transition:transform .15s; }
+  .play::after { content:""; position:absolute; top:23px; left:29px; border-style:solid;
+    border-width:15px 0 15px 24px; border-color:transparent transparent transparent #fff; }
+  .player:hover .play, .player:focus-visible .play { transform:scale(1.08); }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .phone iframe { display:block; width:100%; aspect-ratio:645/1398; border:0; border-radius:30px; background:#000; }
+  .gallery { display:flex; gap:22px; overflow-x:auto; scroll-snap-type:x mandatory; padding:32px 4px 40px; }
+  .gallery figure { flex:0 0 min(240px,70vw); scroll-snap-align:center; text-align:center; }
+  .gallery .phone { border-radius:30px; padding:7px; box-shadow:0 12px 28px rgba(30,27,75,.18); }
+  .gallery .phone img { border-radius:24px; }
+  figcaption { margin-top:14px; font-weight:700; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:32px; }
+  .card { background:var(--card); border-radius:20px; padding:24px; box-shadow:0 6px 20px rgba(30,27,75,.07); }
+  .card .icon { font-size:30px; }
+  .card h3 { margin:10px 0 6px; font-size:19px; }
+  .card p { color:var(--soft); }
+  .cta { background:linear-gradient(135deg,#6366F1,#A855F7); color:#fff; border-radius:28px; padding:48px 24px; text-align:center; }
+  .cta .stores { justify-content:center; }
+  .cta .store { text-align:start; }
+  footer { text-align:center; padding-top:40px; padding-bottom:40px; font-size:14px; color:var(--soft); }
+  footer a { color:var(--indigo); }
+  @media (max-width:800px) {
+    .hero { grid-template-columns:1fr; text-align:center; }
+    .lead { margin-left:auto; margin-right:auto; }
+    .hero .stores { justify-content:center; }
+    .hero .store { text-align:start; }
+    .grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="brand"><img src="assets/logo.svg" alt="">Learn The Map</div>
+  <button class="lang" type="button" id="lang">Türkçe</button>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1 data-tr="Haritadaki her ülkeyi bul">Name every country on the map</h1>
+      <p class="lead" data-tr="Haritada bir bölge parlar, sen adını bulursun. Dünyadan tek tek ülkelere 150'den fazla haritada tek başına oyna ya da arkadaşlarınla gerçek zamanlı yarış.">A region lights up and you name it. Play on 150+ maps, from the whole world to single countries, on your own or against friends in real time.</p>
+      <div class="stores" data-stores></div>
+      <a class="video" href="https://www.youtube.com/watch?v=hrh0VYi3N_k" target="_blank" rel="noopener" data-tr="▶ Tanıtım videosunu izle">▶ Watch the video</a>
+      <p class="note" data-tr="Ücretsiz, reklam destekli.">Free to play, supported by ads.</p>
+    </div>
+    <div class="phone">
+      <a class="player" id="player" href="https://www.youtube.com/watch?v=hrh0VYi3N_k" target="_blank" rel="noopener">
+        <img src="assets/01-world.webp" width="645" height="1398" alt="World map quiz with four answer choices">
+        <span class="play" aria-hidden="true"></span>
+        <span class="sr" data-tr="Tanıtım videosunu oynat">Play the video</span>
+      </a>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <h2 data-tr="Oyundan kareler">See it in action</h2>
+    <div class="gallery">
+      <figure><div class="phone"><img src="assets/02-maps.webp" width="645" height="1398" loading="lazy" alt="Map selection screen"></div><figcaption data-tr="150'den fazla harita">150+ maps</figcaption></figure>
+      <figure><div class="phone"><img src="assets/03-europe.webp" width="645" height="1398" loading="lazy" alt="Europe map quiz zoomed in on a small country"></div><figcaption data-tr="Küçük ülkelere yakınlaş">Zoom in on tiny places</figcaption></figure>
+      <figure><div class="phone"><img src="assets/04-clue.webp" width="645" height="1398" loading="lazy" alt="Illustrated image clue"></div><figcaption data-tr="Takılınca görsel ipucu">Image clues when stuck</figcaption></figure>
+      <figure><div class="phone"><img src="assets/05-usa.webp" width="645" height="1398" loading="lazy" alt="USA states quiz"></div><figcaption data-tr="ABD eyaletleri ve fazlası">US states and more</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2 data-tr="Neler var?">What's inside</h2>
+    <div class="grid">
+      <div class="card"><div class="icon" aria-hidden="true">🌍</div><h3 data-tr="150'den fazla harita">150+ maps</h3><p data-tr="Dünya, Avrupa, Afrika, Asya, ABD, Avustralya, yaklaşık 145 ülke ve bölgesel haritalar.">World, Europe, Africa, Asia, USA, Australia, around 145 single countries and regional maps.</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">🔥</div><h3 data-tr="Seri yap, puanını katla">Build streaks</h3><p data-tr="Art arda doğru cevaplar puan çarpanını yükseltir.">Correct answers in a row multiply your score.</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">💡</div><h3 data-tr="Görsel ipuçları">Image clues</h3><p data-tr="Takıldığında ipucu aç. Karşılığında puan çarpanın düşer.">Stuck? Open a clue, at the cost of your score multiplier.</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">👥</div><h3 data-tr="Gerçek zamanlı çok oyunculu">Real-time multiplayer</h3><p data-tr="Herkese açık oyun ya da şifreli oda kur, oynarken sohbet et. İlk doğru cevap puanı alır.">Open a public game or a password-protected room and chat as you play. First correct answer scores.</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">🏆</div><h3 data-tr="Rekorlar ve liderlik tabloları">Records and leaderboards</h3><p data-tr="İlerlemen her harita için kaydedilir. Game Center ve Google Play Oyunlar'da yarış.">Progress is saved per map. Compete on Game Center and Google Play Games.</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">🗣️</div><h3 data-tr="8 dil">8 languages</h3><p data-tr="Türkçe, İngilizce, İspanyolca, Portekizce, Çince, Hintçe, Arapça ve Rusça.">English, Spanish, Portuguese, Chinese, Hindi, Arabic, Turkish and Russian.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta">
+      <h2 data-tr="Dünyayı keşfetmeye başla">Start naming the world</h2>
+      <div class="stores" data-stores></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a href="https://worldstvmobile.com/privacy-learn-map.html" data-tr="Gizlilik Politikası">Privacy Policy</a>
+  <p>© 2026 Learn The Map</p>
+</footer>
+
+<template id="stores">
+  <a class="store" href="https://apps.apple.com/us/app/learn-the-map-geography-quiz/id6711353127">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.9c0-2.5 2-3.7 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.9-.9-3.2-.8c-1.6 0-3.100 1-4 2.4-1.700 3-.4 7.300 1.200 9.700.8 1.200 1.8 2.500 3.1 2.400 1.200 0 1.700-.8 3.200-.8s1.900.8 3.200.8 2.200-1.200 3-2.400c1-1.300 1.3-2.700 1.4-2.7-.1 0-2.800-1.1-2.800-3.900zM14.300 5.500c.7-.8 1.100-2 1-3.1-1 0-2.2.7-2.900 1.500-.6.7-1.2 1.900-1 3 1.100.1 2.200-.6 2.900-1.400z"/></svg>
+    <span><small data-tr="Hemen indir">Download on the</small><strong>App Store</strong></span>
+  </a>
+  <a class="store" href="https://play.google.com/store/apps/details?id=com.mobinavel.learnthemap">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.500v19c0 .8.9 1.300 1.600.9l16-9.500c.7-.4.7-1.4 0-1.800l-16-9.500C4.900 1.2 4 1.700 4 2.500z"/></svg>
+    <span><small data-tr="Hemen indir">Get it on</small><strong>Google Play</strong></span>
+  </a>
+</template>
+
+<script>
+  const tpl = document.getElementById('stores');
+  document.querySelectorAll('[data-stores]').forEach(el => el.append(tpl.content.cloneNode(true)));
+
+  // YouTube rejects embeds on file:// pages, so there the link just opens YouTube.
+  const player = document.getElementById('player');
+  player.addEventListener('click', event => {
+    if (location.protocol === 'file:' || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    const frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/hrh0VYi3N_k?autoplay=1&playsinline=1&rel=0';
+    frame.title = 'Learn The Map video';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.replaceWith(frame);
+  });
+
+  const nodes = [...document.querySelectorAll('[data-tr]')];
+  nodes.forEach(n => n.dataset.en = n.textContent);
+  const button = document.getElementById('lang');
+  let lang;
+
+  function setLang(next) {
+    lang = next;
+    nodes.forEach(n => n.textContent = n.dataset[lang]);
+    document.documentElement.lang = lang;
+    button.textContent = lang === 'en' ? 'Türkçe' : 'English';
+  }
+
+  button.addEventListener('click', () => {
+    setLang(lang === 'en' ? 'tr' : 'en');
+    try { localStorage.setItem('lang', lang); } catch {}
+  });
+
+  let saved;
+  try { saved = localStorage.getItem('lang'); } catch {}
+  setLang(saved || (navigator.language.startsWith('tr') ? 'tr' : 'en'));
+</script>
+</body>
+</html>
